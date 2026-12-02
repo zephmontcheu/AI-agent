@@ -1,0 +1,25 @@
+[project]
+name = "rag-sc26"
+version = "0.1.0"
+description = "Chatbot et Agent IA RAG sur les PDF SC26 — projet d'apprentissage pas à pas"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=1.0.0",
+    "pymupdf>=1.24.0",
+    "chromadb>=0.5.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_sc26"]

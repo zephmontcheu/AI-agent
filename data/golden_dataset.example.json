@@ -1,0 +1,23 @@
+[
+  {
+    "id": "q01",
+    "question": "Exemple de question factuelle tirée d'un PDF SC26 ?",
+    "expected_answer": "Réponse attendue synthétique et vérifiable.",
+    "expected_sources": [
+      {
+        "file": "exemple.pdf",
+        "page": 3
+      }
+    ],
+    "type": "factuelle",
+    "answerable": true
+  },
+  {
+    "id": "q02",
+    "question": "Question hors-corpus pour tester l'abstention ?",
+    "expected_answer": null,
+    "expected_sources": [],
+    "type": "hors_corpus",
+    "answerable": false
+  }
+]

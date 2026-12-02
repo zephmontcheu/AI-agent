@@ -1,0 +1,25 @@
+{
+  "second-cerveau-demarrage": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./scripts/second-cerveau-demarrage.sh",
+        "timeout": 5
+      }
+    ]
+  },
+  "second-cerveau-erreurs-mcp": {
+    "PostToolUse": [
+      {
+        "matcher": "call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/second-cerveau-erreurs-mcp.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

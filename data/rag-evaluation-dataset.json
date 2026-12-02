@@ -1,0 +1,478 @@
+[
+  {
+    "category": "factual",
+    "question": "De quelle manière les agents de collecte installés sur les nœuds s'authentifient-ils auprès du service central ClusterCockpit pour transmettre leurs séries de métriques ?",
+    "expected_answer": "Les agents cc-metric-collector s'authentifient auprès de la route d'ingestion POST /api/write/?cluster=pantheon à l'aide d'un jeton JWT associé au compte ccapi doté du rôle api, sans application de filtrage par adresse IP sur cette route.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 8,
+    "expected_quote": "JWT du compte ccapi (rôle api ) ; pas de filtre IP sur cette route"
+  },
+  {
+    "category": "factual",
+    "question": "Quel est l'identifiant numérique attribué au compte de service propriétaire des fiches de métadonnées de l'espace scratch temporaire ?",
+    "expected_answer": "Le compte technique hpc-workspace possède l'UID et le GID 1551. C'est sous cette identité que sont enregistrées et modifiées les fiches YAML dans le répertoire db/.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 9,
+    "expected_quote": "Les fiches de métadonnées appartiennent à un compte technique dédié, hpc-workspace (UID/GID 1551), déclaré dans /etc/ws.conf par dbuid et dbgid ."
+  },
+  {
+    "category": "factual",
+    "question": "Comment l'équipe parvient-elle à satisfaire l'obligation réglementaire de vider la mémoire tampon du système d'exploitation sans disposer d'autorisations superutilisateur ?",
+    "expected_answer": "L'équipe a conçu un script Python autonome (drop_page_cache.py) qui recourt à la bibliothèque ctypes pour exécuter l'appel système posix_fadvise avec l'attribut POSIX_FADV_DONTNEED sur les fichiers de données et de checkpoint.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 41,
+    "expected_quote": "Nous avons développé un module POSIX autonome en Python (drop_page_cache.py) utilisant ctypes pour invoquer l'appel système posix_fadvise avec le drapeau POSIX_FADV_DONTNEED sur chaque fichier du checkpoint et du dataset."
+  },
+  {
+    "category": "factual",
+    "question": "Quel système d'exploitation et quelle distribution Linux font fonctionner la machine mini-PC dédiée au filtrage réseau et au routage ?",
+    "expected_answer": "La passerelle réseau et pare-feu du cluster est un mini-PC à architecture x86 tournant sous Debian 13.",
+    "source_doc": "SCC26_Final_Hardware_Architecture__Edit_.pdf",
+    "page": 1,
+    "expected_quote": "We have an x86-based Mini-PC running Debian 13 as our router and firewall; it has two LAN ports, one for WAN and one towards the trunk port of the managed switch."
+  },
+  {
+    "category": "factual",
+    "question": "Quel protocole applicatif et quel canal de transport le serveur cc-mcp emploie-t-il pour communiquer avec les assistants LLM comme Claude Code ?",
+    "expected_answer": "cc-mcp implémente le protocole standardisé JSON-RPC 2.0 pour échanger avec le client IA, en utilisant comme canal de transport l'entrée et la sortie standard (stdio) via une session sécurisée SSH.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 59,
+    "expected_quote": "Les messages suivent le format JSON-RPC 2.0. Deux transports existent : stdio ( le client lance le serveur comme un processus et lui parle par son entrée et sa sortie standard) et HTTP. cc-mcp utilise stdio, à travers SSH."
+  },
+  {
+    "category": "table_numeric",
+    "question": "Quels sont les temps de calcul bruts moyens ainsi que les scores normalisés officiels obtenus lors de l'entraînement de LLaMA 2 sur 8 et 16 accélérateurs ?",
+    "expected_answer": "Pour la configuration à 8 GPU (job 1186131), le TTT brut olympique est de 31,14 minutes pour un score officiel normalisé de 32,22 minutes. Pour la configuration à 16 GPU (job 1186132), le TTT brut olympique descend à 15,65 minutes pour un score normalisé de 16,19 minutes.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 35,
+    "expected_quote": "| helma_h100_ngpu8 ( Job 1186131) | 2 Nœuds × 4 H100 (8 GPU SXM5 94 Go) | TP4 / DP2 / GBS 8 FP8 / CUDA Graphs | 3 072.0 ( Facteur RCP: ×1.0347) | 31.14 min ( Étendue: 26.99 à 35.27) | 32.22 min | 3.97 kW (Moyenne: 3.93 kW) | ~5.37 kW ( Marge: 4.63 kW sous 10 kW) |"
+  },
+  {
+    "category": "table_numeric",
+    "question": "Quels débits crête théoriques de calcul scalaire, de calcul vectoriel et de bande passante RAM sont inscrits dans le contrat pour les serveurs équipés de processeurs EPYC 9654 ?",
+    "expected_answer": "Les plafonds Roofline du contrat indiquent 460,8 GF/s pour flopRateScalar, 7 372,8 GF/s pour flopRateSimd et 921,6 GB/s pour memoryBandwidth.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 17,
+    "expected_quote": "* flopRateScalar = 460,8 GF/s (192 cœurs × 2,4 GHz × 1 opération par cycle) ;\n* flopRateSimd = 7 372,8 GF/s (192 cœurs × 2,4 GHz × 16 opérations double précision par cycle en AVX-512 avec FMA) ;\n* memoryBandwidth = 921,6 GB/s (2 sockets × 12 canaux × 4 800 MT/s × 8 octets ÷ 1 000)."
+  },
+  {
+    "category": "table_numeric",
+    "question": "À quoi correspondent précisément les quatre valeurs chiffrées de la politique d'allocation et de nettoyage '7 / 30 / 3 / 7' ?",
+    "expected_answer": "La politique fixe : 7 jours de validité par défaut en l'absence de précision, 30 jours au maximum pour une allocation unique, 3 prolongations autorisées au maximum, et 7 jours de rétention dans .removed après expiration avant destruction définitive.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 19,
+    "expected_quote": "| 7 | Durée par défaut si tu ne donnes pas de nombre de jours. |\n| 30 | Durée maximale par demande. Demander 60 donne 30, avec un message. |\n| 3 | Prolongations par workspace. |\n| 7 | Jours de récupération dans .removed après une expiration naturelle. |"
+  },
+  {
+    "category": "table_numeric",
+    "question": "D'après les relevés détaillés du profilage d'exécution Nsys, quelle part relative du temps GPU est consommée par les noyaux de calcul FP8 par rapport aux primitives collectives NCCL ?",
+    "expected_answer": "Les opérations matricielles GEMM FP8 sur les Tensor Cores représentent 78,3 % de la durée d'un pas d'entraînement, tandis que les primitives collectives de communication du Tensor Parallelism mobilisent 21,7 % du temps.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 43,
+    "expected_quote": "* Calculs GEMM Tensor Core FP8 (78.3 % du temps de pas) : Réalisés par les noyaux nvjet_sm90_* de cuBLASLt, assurant une saturation maximale des cœurs Tensor Core Hopper.\n* Collectives NCCL du Tensor Parallelism (21.7 % du temps de pas) : Noyaux ncclDevKernel_ReduceScatter et AllGather confinés au bus NVLink intra-nœud."
+  },
+  {
+    "category": "multi_hop",
+    "question": "Sur quelle machine le backend ClusterCockpit est-il hébergé d'après la documentation de supervision, et comment ce serveur est-il connecté au reste du cluster selon l'architecture matérielle ?",
+    "expected_answer": "ClusterCockpit indique que cc-backend s'exécute sur router.segfault. La proposition d'architecture matérielle précise que ce routeur/pare-feu est un mini-PC x86 doté de deux interfaces : un port connecté au WAN et un second port raccordé au port trunk du commutateur ethernet managé qui distribue les différents VLANs du cluster.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 7,
+    "expected_quote": "Le backend vit sur le routeur ; les trois nœuds y envoient leurs métriques"
+  },
+  {
+    "category": "multi_hop",
+    "question": "Pourquoi la machine tritium centralise-t-elle à la fois le serveur de fichiers partagés pour les workspaces temporaires et les composants de gestion de ClusterCockpit ?",
+    "expected_answer": "tritium fait office de headnode pour le cluster : il héberge le contrôleur Slurm (slurmctld), SlurmDBD et l'adaptateur cc-slurm-adapter. Côté stockage, c'est lui qui porte le disque physique local /fs/largenfs et exécute en local les commandes de gestion hpc-workspace, car l'option root_squash configurée sur les exports NFS interdit aux nœuds clients distants d'effectuer les opérations de création et de chown avec les droits superutilisateur.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 15,
+    "expected_quote": "root_squash : le root d’un client NFS est traité comme « nobody » par tritium.\n→ création, chown, déplacement et suppression : uniquement sur ce disque local."
+  },
+  {
+    "category": "multi_hop",
+    "question": "En quoi l'interconnexion interne des GPU sur Helma a-t-elle guidé la décision de restreindre le découpage tensoriel (TP) à 4 et d'utiliser le réseau InfiniBand uniquement pour le parallélisme de données ?",
+    "expected_answer": "Les nœuds d'Helma disposent de 4 GPU H100 reliés en direct par maillage NVLink 4 offrant 320 Go/s effectifs mais sans puce NVSwitch. En choisissant TP=4, les échanges très fréquents de calculs de tenseurs restent strictement confinés au bus NVLink interne du serveur. Entre les nœuds, seul le Data Parallelism (DP) est sollicité pour synchroniser les gradients LoRA légers (~90 Mo) sur le réseau InfiniBand NDR200 sans risque de commercialisation ou de congestion.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 28,
+    "expected_quote": "Chaque nœud d'Helma regroupe exactement 4 GPU H100 reliés par un maillage direct NVLink 4 (320 Go/s). En choisissant T P = 4, chaque projection matricielle des 80 couches est scindée en 4 portions locales. Le trafic de communication tensorielle (qui intervient à chaque couche) s'effectue exclusivement à travers le bus NVLink."
+  },
+  {
+    "category": "multi_hop",
+    "question": "Pourquoi l'architecture de ClusterCockpit impose-t-elle de définir les métriques de manière stricte dans un fichier de contrat unique avant de construire cluster.json ?",
+    "expected_answer": "Le backend rejette immédiatement toute métrique envoyée par un collecteur qui ne figure pas dans sa configuration cluster.json (erreur 'metric config not found'), et affiche des graphiques vides si une métrique déclarée n'est jamais reçue. Le contrat unique clustercockpit.json sert de référence centrale pour générer à la fois le catalogue du backend et les filtres des collecteurs afin d'éviter toute incohérence.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 9,
+    "expected_quote": "une métrique émise par un collecteur mais absente de cluster.json est rejetée ( message metric config not found dans le journal du backend) ; une métrique déclarée dans cluster.json mais jamais émise produit un graphique vide."
+  },
+  {
+    "category": "edge_case",
+    "question": "Que se produit-il lorsqu'un utilisateur souhaite prolonger un espace de travail avec ws_extend en spécifiant un nombre de jours inférieur au temps restant avant expiration ?",
+    "expected_answer": "La commande ws_extend recalcule la date d'échéance à partir de l'instant présent (maintenant + N jours) au lieu de l'ajouter à l'échéance future. Par conséquent, demander une durée inférieure au délai résiduel raccourcit prématurément la durée de vie du workspace, mais le système ne décompte pas de jeton de prolongation dans ce cas précis.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 32,
+    "expected_quote": "Pourquoi ws_extend NOM 7 a-t-il raccourci mon workspace ? Parce qu’une prolongation fixe l’échéance à maintenant + N jours. S’il te restait 20 jours, tu en as maintenant 7."
+  },
+  {
+    "category": "edge_case",
+    "question": "Quelle condition particulière relative à un nœud de calcul bloque instantanément l'exécution du générateur de topologie gen-cluster-json.py dès que l'on passe en mode de déploiement réel ?",
+    "expected_answer": "Dès que cc_cluster_ready passe à true, le générateur vérifie que tous les débits crête Roofline sont des valeurs numériques. Si un sous-cluster présente des débits à null (ce qui est actuellement le cas pour aurora), le script stoppe immédiatement son exécution avec un code d'erreur non nul, interrompant le rôle Ansible.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 66,
+    "expected_quote": "aurora a ses trois débits crête à null | Dès cc_cluster_ready: true , gen-cluster-json.py s'arrête et le rôle backend échoue | Renseigner les débits d'aurora (après mesure) ou retirer aurora de cc_subclusters"
+  },
+  {
+    "category": "factual",
+    "question": "Combien de temps les séries temporelles sont-elles conservées en mémoire vive dans cc-backend et quel est le plafond de RAM alloué à ce stockage ?",
+    "expected_answer": "D'après le contrat clustercockpit.json, les métriques sont conservées en RAM pendant une durée de 48 heures (cc_retention), avec un plafond maximal alloué au metric-store fixé à 4 Go (cc_memory_cap_gb).",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 21,
+    "expected_quote": "cc_memory_cap_gb ( 4 ) : plafond du metric-store en RAM sur le routeur. cc_retention ( 48h ) : durée de conservation des séries en mémoire."
+  },
+  {
+    "category": "factual",
+    "question": "Quelles sont les six fonctions d'interrogation que le serveur cc-mcp met à disposition des assistants d'intelligence artificielle ?",
+    "expected_answer": "cc-mcp expose six outils standardisés : get_cluster_overview, get_node_metrics, search_jobs, get_usage_statistics, get_job_report et get_job_timeseries.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 60,
+    "expected_quote": "get_cluster_overview ... get_node_metrics ... search_jobs ... get_usage_statistics ... get_job_report ... get_job_timeseries"
+  },
+  {
+    "category": "factual",
+    "question": "Comment le compte système hpc-workspace est-il verrouillé sur le nœud de tête lors de son initialisation ?",
+    "expected_answer": "Le compte technique hpc-workspace est configuré sans répertoire personnel (--home-dir /nonexistent --no-create-home), avec un shell désactivé (/sbin/nologin) et un mot de passe formellement verrouillé par la commande passwd --lock.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 114,
+    "expected_quote": "useradd --system --uid 1551 --gid hpc-workspace --home-dir /nonexistent \\\n  --no-create-home --shell /sbin/nologin hpc-workspace\npasswd --lock hpc-workspace"
+  },
+  {
+    "category": "factual",
+    "question": "Combien de temps au maximum le système s'autorise-t-il pour effacer les données d'un seul espace de travail avant de lever un timeout ?",
+    "expected_answer": "Le fichier de configuration /etc/ws.conf alloue une durée maximale de 3 600 secondes (soit 1 heure) via le paramètre deldir_timeout pour supprimer un workspace unique.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 109,
+    "expected_quote": "deldir_timeout: 3600 # temps maximal pour supprimer UN workspace (s)"
+  },
+  {
+    "category": "factual",
+    "question": "Quelles sont les dimensions vectorielles du modèle d'état et des blocs d'expansion Feed-Forward SwiGLU dans LLaMA 2 70B ?",
+    "expected_answer": "La dimension cachée principale (d_model) est de 8 192, tandis que la dimension intermédiaire interne du bloc Feed-Forward SwiGLU (d_ffn) est calibrée à 28 672 (facteur 8/3 de la dimension principale).",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 4,
+    "expected_quote": "Token Embedding Matrix (V = 32 000, d_model = 8192) ... W_gate, W_up (d_ffn = 28672), W_down"
+  },
+  {
+    "category": "factual",
+    "question": "Quelle image conteneurisée et quel conteneur de base NVIDIA ont servi de socle logiciel pour exécuter le benchmark LLaMA 2 sur Helma ?",
+    "expected_answer": "L'équipe a packagé son environnement dans une image Apptainer monolithique de 118 Go nommée nvidia-zeph.sif, construite à partir de l'image de base officielle nvcr.io/nvidia/pytorch:26.04-py3.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 27,
+    "expected_quote": "image Apptainer monolithique de 118 Go ( dérivée du conteneur officiel NGC) ... nvcr.io/nvidia/pytorch:26.04-py3"
+  },
+  {
+    "category": "factual",
+    "question": "Quels sont les quatre sous-réseaux logiques isolés configurés sur le commutateur du cluster et interconnectés par le boîtier pare-feu ?",
+    "expected_answer": "Le réseau est segmenté en quatre VLANs distincts : les nœuds de calcul (Compute nodes avec accès Internet), les interfaces de gestion hors-bande (BMCs isolées), les ordinateurs d'administration de l'équipe (Admins) et le réseau destiné aux évaluateurs externes (Customers).",
+    "source_doc": "SCC26_Final_Hardware_Architecture__Edit_.pdf",
+    "page": 1,
+    "expected_quote": "1. Compute nodes; these have access to the internet 2. The BMCs. They are fully isolated and cannot access the internet for security reasons. They can only be reached from the Admin subnet. 3. Admins (our laptops at the competition). These are allowed to access the compute nodes as well as the BMCs and internet. 4. Customers."
+  },
+  {
+    "category": "factual",
+    "question": "Comment la sonde LIKWID réussit-elle à mesurer les opérations flottantes sur les processeurs Zen 4 sans être limitée par la saturation d'un compteur unique ?",
+    "expected_answer": "Sur Zen 4, les instructions vectorielles peuvent produire plus de 15 opérations par cycle. Pour éviter qu'un seul registre ne sature, LIKWID associe le compteur PMC2 (mesurant RETIRED_SSE_AVX_FLOPS_ALL) avec le compteur PMC3 en mode MERGE, fusionnant les deux en un compteur plus large.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 57,
+    "expected_quote": "flops_any = 1E-9*PMC2/time : opérations flottantes par seconde, en milliards. Sur Zen 4, cet événement peut augmenter de plus de 15 par cycle, ce qu'un seul compteur ne sait pas suivre : l'événement MERGE sur PMC3 couple les deux compteurs en un compteur plus large."
+  },
+  {
+    "category": "factual",
+    "question": "Quelles sont les trois commandes exécutables du paquet hpc-workspace qui bénéficient obligatoirement du privilège setuid root ?",
+    "expected_answer": "Les trois binaires C++ configurés avec le bit setuid root (permissions 4755) sont ws_allocate, ws_release et ws_restore (situés dans bin/).",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 94,
+    "expected_quote": "bin/ws_allocate | C++ | Créer un workspace, ou retrouver un workspace existant ; prolonger avec -x | setuid root \n| bin/ws_release | C++ | Libérer un workspace | setuid root \n| bin/ws_restore | C++ | Restaurer un workspace depuis .removed (interactif) | setuid root"
+  },
+  {
+    "category": "factual",
+    "question": "Quel seuil de qualité d'apprentissage précis détermine l'arrêt du chronométrage officiel pour LLaMA 2 70B dans MLPerf ?",
+    "expected_answer": "L'entraînement s'arrête officiellement dès que la perte de validation devient inférieure ou égale à 0.925 (Validation Loss ≤ 0.925), ce qui correspond à une perplexité cible d'environ 2.522 sur le jeu de données Scrolls GovReport.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 12,
+    "expected_quote": "Dans notre benchmark MLPerf, la fonction de perte cible est fixée à Validation Loss ≤ 0.925. Cela équivaut à une perplexité de validation de PPL = exp(0.925) ≈ 2.522 sur le jeu GovReport"
+  },
+  {
+    "category": "table_numeric",
+    "question": "Combien de paramètres entraînables LoRA sont comptabilisés sur une seule couche d'attention et quel est le total cumulé sur les 80 couches de LLaMA 2 70B ?",
+    "expected_answer": "Une couche d'attention compte 557 056 paramètres LoRA (131 072 pour Aqkv, 163 840 pour Bqkv, 131 072 pour Ao et 131 072 pour Bo). Multiplié par les 80 couches du modèle, le volume total s'établit exactement à 44 564 480 paramètres entraînables (soit environ 45 millions d'éléments).",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 17,
+    "expected_quote": "Total par couche : 131 072 + 163 840 + 131 072 + 131 072 = 557 056 paramètres. Sur les 80 couches du modèle LLaMA 2 70B : Paramètres LoRA Totaux = 80 × 557 056 = 44 564 480 ≈ 45 millions d’éléments"
+  },
+  {
+    "category": "table_numeric",
+    "question": "Quelle différence de temps par pas d'entraînement et quel facteur d'accélération ont été mesurés lors du passage de BF16 à FP8 sur Helma ?",
+    "expected_answer": "Lors des essais comparatifs, le run R08 en BF16 demandait 7,86 secondes par pas, tandis que le run R06 en FP8 est tombé à 5,59 secondes par pas, représentant une vitesse 1,41 fois supérieure pour un nombre d'échantillons identique à convergence (3 072 samples).",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 30,
+    "expected_quote": "| Run R08 | BF16 ( Bfloat16 standard) | 7.86 secondes | 1.00x (Référence) | 3 072 samples | 0.9238 (Succès) |\n| Run R06 | FP8 ( E4M3 / E5M2) | 5.59 secondes | 1.41x plus rapide | 3 072 samples | 0.9241 (Succès) |"
+  },
+  {
+    "category": "table_numeric",
+    "question": "Quelles valeurs numériques définissent les seuils de coloration pour l'occupation de la mémoire RAM hôte dans le contrat ClusterCockpit ?",
+    "expected_answer": "Dans le fichier inventory/clustercockpit.json, la métrique mem_used est définie avec un pic à 755 Go, un seuil normal à 453 Go, un seuil de vigilance (caution) à 604 Go et un seuil d'alerte fixé à 680 Go.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 15,
+    "expected_quote": "\"name\": \"mem_used\", \"unit\": {\"base\": \"B\", \"prefix\": \"G\"}, \"scope\": \"node\", \"aggregation\": \"sum\",\n\"peak\": 755, \"normal\": 453, \"caution\": 604, \"alert\": 680, \"footprint\": \"max\", \"lowerIsBetter\": true"
+  },
+  {
+    "category": "table_numeric",
+    "question": "Quelles sont les valeurs de pic, de fonctionnement nominal et d'alerte assignées à la puissance électrique consommée par les accélérateurs dans la configuration de supervision ?",
+    "expected_answer": "Pour acc_power (nv_power_usage), le pic théorique est configuré à 4 800 W, le fonctionnement normal à 3 360 W, la vigilance à 1 440 W et le seuil d'alerte basse à 480 W.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 15,
+    "expected_quote": "\"name\": \"acc_power\", \"source\": \"nv_power_usage\", \"unit\": {\"base\": \"W\"}, \"scope\": \"accelerator\",\n\"aggregation\": \"sum\",\n\"peak\": 4800, \"normal\": 3360, \"caution\": 1440, \"alert\": 480, \"energy\": \"power\", \"gpu_only\": true"
+  },
+  {
+    "category": "table_numeric",
+    "question": "Sur une exécution à 16 GPU, quelle part respective du temps de calcul chronométré revient aux pas d'entraînement réels par rapport aux passes de validation ?",
+    "expected_answer": "Sur un job officiel à 16 GPU, les pas d'entraînement mobilisent environ 13,8 minutes de calcul, tandis que les 5 évaluations de validation (de 23 secondes chacune) consomment environ 1,9 minute, soit près de 12 % du score TTT total.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 13,
+    "expected_quote": "| Pas d'entraînement GPU (Steps) | ~13.8 minutes | OUI | Détermine la vitesse de calcul brute |\n| Évaluations de validation (5 × 23 s) | ~1.9 minute | OUI | Représente ~12 % du score TTT total |"
+  },
+  {
+    "category": "table_numeric",
+    "question": "Quels chronos médians au step et au Time-to-Train séparent le système Fujitsu CDI du serveur Dell XE7745 d'après les relevés MLPerf sur GPU H200 ?",
+    "expected_answer": "Le Fujitsu CDI affiche une durée médiane de pas de 3,994 secondes et un TTT brut olympique de 29,29 minutes, alors que le Dell XE7745 grimpe à 5,581 secondes par pas (+34 %) pour un TTT brut de 40,70 minutes.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 42,
+    "expected_quote": "| Durée d'un Step (Médiane) | 3.994 secondes | 4.158 secondes | 5.581 secondes (+34 %) | 4.29 à 4.33 secondes |\n| Durée d'Évaluation | 40.7 secondes | 41.7 secondes | 58.1 secondes (+39 %) | 42.0 secondes |\n| Time-to-Train Brut Olympique | 29.29 minutes | 29.73 minutes | 40.70 minutes | 31.14 minutes |"
+  },
+  {
+    "category": "table_numeric",
+    "question": "Quelle est l'enveloppe de puissance TDP maximale théorique des processeurs et des cartes graphiques selon la proposition matérielle de l'équipe ?",
+    "expected_answer": "Les processeurs présentent un TDP de 500 W et les cartes GPU un TDP de 600 W, ce qui conduit à une consommation brute théorique cumulée de 11,1 kW (hors commutateur et ventilation), légèrement au-dessus de la limite autorisée.",
+    "source_doc": "SCC26_Final_Hardware_Architecture__Edit_.pdf",
+    "page": 1,
+    "expected_quote": "With CPU and GPU TDPs of 500 W and 600 W, respec- tively, total power theoretically reaches 11.1 kW (excluding fans and switch), slightly above the 10 kW limit."
+  },
+  {
+    "category": "table_numeric",
+    "question": "Quelles valeurs numériques initiales sont définies pour la politique d'expiration dans le fichier defaults d'Ansible du rôle hpc-workspace ?",
+    "expected_answer": "Le fichier defaults/main.yaml fixe par défaut 7 jours pour l'allocation (hpc_workspace_default_days), un maximum de 30 jours (hpc_workspace_max_days), un plafond de 3 prolongations (hpc_workspace_max_extensions) et 7 jours de conservation dans la corbeille (hpc_workspace_keep_days).",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 146,
+    "expected_quote": "hpc_workspace_default_days: 7\nhpc_workspace_max_days: 30\nhpc_workspace_max_extensions: 3\nhpc_workspace_keep_days: 7"
+  },
+  {
+    "category": "multi_hop",
+    "question": "Pourquoi la configuration d'ingestion de ClusterCockpit force-t-elle l'exclusion de l'interface mlx5_1 sur les serveurs alors que ceux-ci possèdent plusieurs ports InfiniBand ?",
+    "expected_answer": "Les métriques de débit InfiniBand (ib_recv, ib_xmit) sont déclarées avec une portée de niveau 'node'. Si les deux interfaces d'un serveur émettaient simultanément sous le même identifiant de nœud sans filtrer mlx5_1, le collecteur produirait deux séries de données concurrentes pour une même métrique, provoquant des collisions dans le backend.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 23,
+    "expected_quote": "Les métriques InfiniBand sont déclarées au niveau node : une seule valeur par nœud est attendue. Deux cartes actives donneraient deux séries concurrentes pour le même nom."
+  },
+  {
+    "category": "multi_hop",
+    "question": "Quel serveur physique assume la responsabilité de maître NFS pour les données temporaires et pourquoi centralise-t-il également les démons de planification et de passerelle ?",
+    "expected_answer": "tritium sert de nœud maître : il possède le système de fichiers local /fs/largenfs et doit exécuter toutes les commandes de gestion hpc-workspace en raison de l'option root_squash qui bloque les clients distants. Par cohérence d'administration, il centralise également le contrôle d'ordonnancement Slurm (slurmctld, slurmdbd) et l'adaptateur cc-slurm-adapter qui informe le routeur de l'état des jobs.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 104,
+    "expected_quote": "tritium — nœud de tête, serveur NFS (nfs_master) ... root_squash : le root d’un client NFS est traité comme « nobody » par tritium. → création, chown, déplacement et suppression : uniquement sur ce disque local."
+  },
+  {
+    "category": "multi_hop",
+    "question": "Comment le câblage PCIe réel des nœuds Helma a-t-il mis en échec le placement de threads appliqué par défaut par l'ordonnanceur Slurm ?",
+    "expected_answer": "Slurm assigne naïvement les cœurs de manière séquentielle (0 à 31 pour le premier GPU). Or, l'inspection physique sous /sys/bus/pci montre que le GPU 0 est soudé au nœud NUMA 3 (cœurs 48 à 63) et le GPU 1 au nœud NUMA 2 (cœurs 32 à 47). Laisser l'ordonnancement par défaut forçait donc les transferts mémoire à traverser l'Infinity Fabric inter-socket, nécessitant le script bind_helma.sh pour rétablir une affinité locale stricte.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 211,
+    "expected_quote": "Par défaut, Slurm attribue les cœurs CPU selon un ordre linéaire séquentiel (0-31 pour le GPU 0, 32-63 pour le GPU 1, etc.). Notre inspection bas niveau via l'arborescence /sys/bus/pci a révélé le routage physique réel suivant : GPU 0 est rattaché au NUMA node 3 (Cœurs CPU 48 à 63)."
+  },
+  {
+    "category": "multi_hop",
+    "question": "Quelles fonctions réseau indispensables le routeur Debian 13 prend-il en charge en plus d'héberger l'interface web de ClusterCockpit ?",
+    "expected_answer": "Le mini-PC Debian héberge sur son port 80 le démon cc-backend avec sa base de données et son archive, tout en faisant tourner une pile réseau complète composée de systemd-networkd (routage, DHCP), nftables (pare-feu/NAT), systemd-resolved (DNS) et chronyd (serveur de temps NTP mandataire).",
+    "source_doc": "SCC26_Final_Hardware_Architecture__Edit_.pdf",
+    "page": 2,
+    "expected_quote": "systemd-networkd for the main ”networking/router” ser- vices like bringing up the network interfaces as well as serving DHCP and sending out router-advertisements. * nftables for firewalling and NAT * systemd-resolved as the DNS server * chronyd as the our proxy NTP server"
+  },
+  {
+    "category": "multi_hop",
+    "question": "Comment les répertoires de calcul effectifs et les enregistrements de métadonnées de hpc-workspace sont-ils structurellement articulés dans l'arborescence de stockage ?",
+    "expected_answer": "Le fichier /etc/ws.conf sépare l'arborescence en deux branches sous /fs/largenfs/hpc-workspace/ : la branche 'spaces' qui contient les répertoires de travail privés des utilisateurs dans data/<user>-<nom>/ (mode 0700), et la branche 'database' qui regroupe les fiches YAML correspondantes dans db/<user>-<nom> (mode 0644), détenues par l'UID 1551.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 109,
+    "expected_quote": "spaces:\n- /fs/largenfs/hpc-workspace/data # où sont créés les répertoires\ndatabase: /fs/largenfs/hpc-workspace/db # où sont rangées les fiches"
+  },
+  {
+    "category": "multi_hop",
+    "question": "Pourquoi la conception du bus GPU des nœuds Helma interdit-elle l'usage de protocoles NCCL comme NVLink SHARP ?",
+    "expected_answer": "Les nœuds d'Helma reposent sur un maillage point-à-point direct (NVLink 4 Direct Mesh) dépourvu de circuits de commutation NVSwitch. Les fonctionnalités avancées telles que NVLS (NVLink SHARP) et le multicast matériel requérant impérativement des puces NVSwitch, leur activation provoquerait un blocage immédiat du runtime NCCL, obligeant à forcer NCCL_NVLS_ENABLE=0.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 195,
+    "expected_quote": "Toutes les fonctionnalités logicielles et primitives matérielles qui exigent un circuit NVSwitch sont physiquement impossibles sur Helma. Cela inclut NVLink SHARP (NVLS) et le Multicast matériel CUDA ... Nous avons donc formellement forcé NCCL_NVLS_ENABLE=0 et UB_SKIPMC=1"
+  },
+  {
+    "category": "multi_hop",
+    "question": "Comment le démon cc-mcp garantit-il l'étanchéité des données entre utilisateurs sans intégrer de code dédié à la gestion des autorisations ?",
+    "expected_answer": "cc-mcp s'exécute directement sous l'identité du compte Linux de l'utilisateur distant via la session SSH et transmet le JWT personnel de cet utilisateur lors de ses requêtes GraphQL /query vers cc-backend. C'est le backend qui vérifie le jeton et applique le filtrage des jobs selon le rôle de l'appelant.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 67,
+    "expected_quote": "Le processus tourne sous le compte Linux de l'appelant et envoie son propre JWT à GraphQL /query . cc-backend applique les droits de ce rôle à chaque réponse ; cc-mcp n'a aucune logique d'autorisation."
+  },
+  {
+    "category": "multi_hop",
+    "question": "Comment le système de fichiers distribué Lustre est-il mis à profit pour accélérer le chargement des 129 Go de poids de LLaMA 2 tout en prévenant les erreurs silencieuses ?",
+    "expected_answer": "Sur Helma, le stockage Lustre NVMe (/hnvme) permet à tous les nœuds de lire simultanément le modèle Megatron à des débits supérieurs à 40 Go/s. Pour parer tout risque de corruption silencieuse sur le système de fichiers, l'outil mountcheck valide impérativement 15 empreintes SHA256 des fichiers de poids avant chaque démarrage de job.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 240,
+    "expected_quote": "Sur Helma, l'espace /hnvme repose sur une architecture Lustre NVMe permettant à tous les nœuds de lire en parallèle le checkpoint de 129 Go à des débits supérieurs à 40 Go/s."
+  },
+  {
+    "category": "edge_case",
+    "question": "Que devient immédiatement un dossier créé manuellement par un utilisateur avec la commande mkdir au sein du répertoire partagé data/ ?",
+    "expected_answer": "Un dossier créé manuellement dans data/ ne possède aucune fiche de métadonnées dans db/. Considéré comme orphelin, il est déplacé dans la zone de récupération puis immédiatement détruit dès la première passe du nettoyeur nocturne, sans aucun délai de grâce.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 91,
+    "expected_quote": "Dossier créé à la main dans data/ (orphelin, sans fiche) : déplacé puis détruit dans la même passe, sans délai"
+  },
+  {
+    "category": "edge_case",
+    "question": "Quel piège critique le script officiel package_checker de MLCommons réserve-t-il si le dossier du modèle comporte des lettres majuscules ?",
+    "expected_answer": "Si le nom du répertoire contient des majuscules (ex. Llama2_70B_LoRA au lieu de llama2_70b_lora), le vérificateur émet un simple avertissement 'Skipping benchmark' mais termine son exécution avec un code de retour 0 en affichant 'NO ERRORS, SUCCESS'. Le benchmark est en réalité complètement ignoré, ce qui aurait valu la note zéro au dépouillement.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 221,
+    "expected_quote": "Si le dossier de benchmark utilise la casse majuscule Llama2_70B_LoRA , l'outil émet un simple message d'avertissement : WARNING - Skipping benchmark: Llama2_70B_LoRA . Puis le script se termine avec le code de sortie 0 en affichant : NO ERRORS, SUCCESS ! Il s'agissait d'un faux succès catastrophique ! L'outil ignorait purement et simplement le répertoire sans inspecter le moindre fichier de log."
+  },
+  {
+    "category": "edge_case",
+    "question": "Quel biais d'affichage survient sur le tableau de bord ClusterCockpit lorsqu'un calcul tourne en exclusivité sur le nœud aurora ?",
+    "expected_answer": "Les seuils de la métrique cpu_load sont globaux et calibrés sur un pic de 192 cœurs. Comme aurora ne possède que 48 cœurs, même un job monopolisation 100 % du nœud ne dépassera jamais une charge de 48, passant sous le seuil d'alerte 'lowload' (163,2) et apparaissant faussement sous-utilisé à l'écran.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 74,
+    "expected_quote": "Les seuils de cpu_load sont globaux ( peak 192) : Sur aurora (48 cœurs), tout job exclusif de plus de 10 min passe sous le seuil lowload (163,2) et apparaît sous-utilisé"
+  },
+  {
+    "category": "edge_case",
+    "question": "Quelle opération particulière est réalisée lorsque la commande ws_allocate est lancée avec le drapeau -x et un argument de 0 jour ?",
+    "expected_answer": "Lancer ws_allocate -x NOM 0 ne modifie pas l'échéance du workspace et ne décompte aucun jeton de prolongation : cela permet exclusivement de modifier les métadonnées annexes telles qu'un commentaire descriptif ou une adresse de notification.",
+    "source_doc": "DOCUMENTATION-HPC-WORKSPACE.pdf",
+    "page": 100,
+    "expected_quote": "ws_allocate -x … 0 : Échéance inchangée (sert à modifier commentaire ou rappel) | Non"
+  },
+  {
+    "category": "field",
+    "question": "Pourquoi on s'embête à compiler l'adapter Slurm en binaire Go statique avec CGO désactivé au lieu de le builder directement sur le headnode ?",
+    "expected_answer": "Compiler en Go statique (CGO_ENABLED=0 et -trimpath) sur le poste de contrôle évite d'installer des compilateurs ou d'avoir un accès Internet sur le headnode. Le binaire résultant est totalement autonome, sans dépendance envers la glibc système, ce qui lui permet de tourner sur n'importe quel Linux x86_64 sans risque d'incompatibilité de bibliothèque partagée ni fuite d'informations locales.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 54,
+    "expected_quote": "Go peut produire un exécutable qui embarque tout ce dont il a besoin. CGO_ENABLED=0 interdit l'appel à du code C, donc à la bibliothèque C du système : le binaire fonctionne sur n'importe quel Linux x86_64, quelle que soit la version de sa glibc."
+  },
+  {
+    "category": "field",
+    "question": "Pourquoi faire passer Claude par un serveur MCP en stdio/SSH pour monitorer le cluster plutôt que de lui donner une bête clé d'API sur le port HTTP du backend ?",
+    "expected_answer": "Le règlement de la compétition pénalise tout port ouvert supplémentaire et contrôle strictement la séparation des comptes utilisateurs. Passer par stdio sur une session SSH évite d'exposer un nouveau port réseau, réutilise l'authentification et les droits Unix existants sans faire transiter de jetons en clair sur le port 80, et permet à cc-mcp de découper et résumer les dizaines de milliers de points de métriques en sparklines de 20 caractères adaptées au contexte d'un LLM.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 60,
+    "expected_quote": "Les contraintes de la compétition (registre des décisions, D3) : le comité scanne les ports et retire des points à chaque service exposé ; il vérifie la séparation des utilisateurs ; il crée et supprime des comptes et vérifie que l'accès disparaît. SSH est déjà ouvert et durci, il authentifie l'utilisateur, il donne l'identité Linux gratuitement"
+  },
+  {
+    "category": "field",
+    "question": "C'est quoi concrètement l'architecture de LLaMA 2 70B et les 4 gros changements introduits par Meta par rapport au Transformer classique ?",
+    "expected_answer": "LLaMA 2 70B est un modèle décodeur autorégressif pur de 80 couches (dimension cachée 8192, vocabulaire de 32 000 tokens). Par rapport au Transformer de 2017, Meta a remplacé la Post-LayerNorm par de la Pre-Normalization avec RMSNorm, substitué ReLU/GeLU par l'activation SwiGLU dans les FFN (dimension intermédiaire 28 672), remplacé les embeddings absolus par RoPE (rotations 2D complexes), et adopté la Grouped-Query Attention (GQA, ratio 8:1) à la place de la Multi-Head Attention standard.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 4,
+    "expected_quote": "1. Pre-Normalization avec RMSNorm à la place du Post-LayerNorm classique. 2. Activation SwiGLU au sein des réseaux denses Feed-Forward (MLP) à la place de ReLU ou GeLU. 3. Rotary Position Embeddings (RoPE) remplaçant les embeddings positionnels absolus ou additifs. 4. Grouped-Query Attention (GQA) remplaçant la Multi-Head Attention (MHA)"
+  },
+  {
+    "category": "field",
+    "question": "On a eu un gel complet sur les nœuds GPU le 28/09 dès le premier AllGather, Slurm les a foutus en DRAINED. C'était quoi le souci et comment on a blindé le setup ?",
+    "expected_answer": "La défaillance venait du pilote NVIDIA 610.57.04 déployé sur certaines baies, qui provoquait un unspecified launch failure au niveau du noyau Linux dès le premier échange collectif NCCL. L'équipe a développé un garde-fou logiciel automatique qui bloque le lancement si ce pilote est détecté et a désactivé les fonctionnalités NCCL problématiques via NCCL_NET_PLUGIN=none, NCCL_GIN_ENABLE=0, NCCL_NVLS_ENABLE=0 et NCCL_COLLNET_ENABLE=0.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 34,
+    "expected_quote": "nous avons développé un reproducteur minimal et découvert que le crash était provoqué par une version de pilote vidéo défectueuse (610.57.04) en cours de déploiement sur certaines baies. Nous avons implémenté un garde-fou logiciel automatique bloquant le lancement sur ce pilote et désactivé les fonctionnalités NCCL instables (NCCL_NET_PLUGIN=none)."
+  },
+  {
+    "category": "field",
+    "question": "Pourquoi est-ce que notre premier test avec DeepSpeed ZeRO-3 a été une catastrophe totale sur l'entraînement de LLaMA ?",
+    "expected_answer": "ZeRO-3 partitionne l'ensemble des paramètres sur tous les GPU et effectue des AllGather pour reconstituer chaque couche lors des passes forward et backward. Comme les 140 Go de poids de base de LLaMA 2 sont 100 % gelés en LoRA, ZeRO-3 transférait inutilement 280 Go de poids statiques sur l'InfiniBand à chaque étape, saturant le réseau et bloquant les GPU à 85 % en attente d'E/S (TTT de plus de 120 minutes).",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 23,
+    "expected_quote": "Ces 140 Go de poids sont strictement gelés (frozen) ! Ils ne subissent aucune modification lors de l'entraînement LoRA, mais ZeRO-3 les fait transiter sans cesse sur le réseau InfiniBand. Conséquence mesurée : Le réseau InfiniBand a été saturé à 100 %, les processeurs GPU passaient 85 % de leur temps bloqués en attente d'E/S, et le temps d'entraînement s'est effondré à un résultat désastreux de 120 à 140 minutes sur 8 GPU A100."
+  },
+  {
+    "category": "field",
+    "question": "Si on balance 16 GPU à fond les ballons en bench, on fait sauter le disjoncteur des 10 kW. C'est quoi notre réglage exact pour pas se faire disqualifier ?",
+    "expected_answer": "À pleine puissance (500 W par GPU), 16 GPU consomment 7,84 kW auxquels s'ajoutent ~2,80 kW pour les 4 serveurs hôtes, soit 10,64 kW au total, ce qui dépasse la limite éliminatoire. La stratégie officielle consiste à plafonner matériellement chaque GPU à 450 W via nvidia-smi -pl 450, ramenant la puissance totale mesurée aux PDU à ~9,40 kW et garantissant 600 W de marge de sécurité (6 %).",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 22,
+    "expected_quote": "À 450 W, la puissance GPU s'établit à 7.20 kW et la puissance totale à ~9.4 kW, assurant 600 W de marge de sécurité (6 %) contre les pics de charge transitoires."
+  },
+  {
+    "category": "field",
+    "question": "Pourquoi LLaMA 70B utilise GQA au lieu du MHA classique, ça change quoi concrètement sur la conso de VRAM pour notre contexte de 8192 ?",
+    "expected_answer": "En MHA standard, chaque tête de requête (64) possède sa propre paire de têtes Key/Value, ce qui consommerait 5,37 Go par séquence en BF16 pour un contexte de 8192 tokens. GQA regroupe les 64 têtes de requêtes en 8 groupes partageant 8 têtes Key/Value (ratio 8:1), divisant l'empreinte mémoire du KV cache par 8 (soit 0,67 Go par séquence) et prévenant les erreurs de dépassement de mémoire (OOM).",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 7,
+    "expected_quote": "GQA divise l'empreinte mémoire du KV Cache par 8 (gain de 4.7 Go par séquence). Cette économie massive permet de conserver les activations d'attention en VRAM sans provoquer de saturation mémoire (Out-Of-Memory), tout en maintenant une fidélité quasi identique à MHA."
+  },
+  {
+    "category": "field",
+    "question": "Si on booste le learning rate, on peut pas plier le training en moins de 3072 steps pour gratter des minutes au chrono ?",
+    "expected_answer": "Pousser le learning rate pour forcer la convergence au pas d'évaluation précédent (2688 samples) ferait passer la moyenne sous le plancher statistique obligatoire de 2961 samples fixé par MLCommons pour GBS=8. Cela entraînerait l'invalidation réglementaire immédiate de la soumission lors du contrôle par rcp_checker.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 35,
+    "expected_quote": "Le plancher statistique strict imposé par MLCommons pour GBS=8 est de 2961 samples. Nos essais convergent à 3072 samples, soit une évaluation au-dessus du plancher. Pousser le LR pour forcer un arrêt à 2688 ferait tomber la moyenne en dessous de 2961, entraînant l'invalidation immédiate de la soumission par rcp_checker pour violation des lois statistiques."
+  },
+  {
+    "category": "field",
+    "question": "C'est quoi l'embrouille avec les droits du fichier energy_uj pour RAPL, pourquoi le noyau Linux bloque sa lecture par défaut et comment on contourne ça ?",
+    "expected_answer": "Les compteurs RAPL exposent des mesures fines d'énergie qui peuvent servir à déduire des clés cryptographiques par canal auxiliaire (attaque Platypus CVE-2020-8694), conduisant Linux à restreindre energy_uj au compte root (mode 0400). Pour permettre au collecteur ClusterCockpit (exécuté sous un compte non privilégié) de lire la consommation, un drop-in systemd applique chmod 0444 sur ces fichiers au démarrage via la directive ExecStartPre=+.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf",
+    "page": 43,
+    "expected_quote": "En 2020, l'attaque Platypus (CVE-2020-8694) a montré que lire ces compteurs très souvent permet de deviner des données secrètes traitées par le processeur, comme des clés cryptographiques. Linux a donc restreint energy_uj au seul root (mode 0400) à partir de la version 5.10."
+  },
+  {
+    "category": "field",
+    "question": "Pourquoi nos perfs GPU s'effondraient avec l'affinité CPU par défaut de Slurm sur Helma, et qu'est-ce qu'on a dû bricoler ?",
+    "expected_answer": "Slurm affectait les cœurs CPU séquentiellement (cœurs 0-31 au GPU 0), ignorant la topologie physique où les contrôleurs PCIe des GPU sont inversés par rapport aux domaines NUMA (GPU 0 relié au nœud NUMA 3 et cœurs 48-63 ; GPU 1 relié au nœud NUMA 2 et cœurs 32-47). Cela obligeait les transferts CPU-GPU à traverser l'interconnexion inter-socket Infinity Fabric. L'équipe a créé le script bind_helma.sh pour inspecter sysfs et forcer le bon binding NUMA avec numactl.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf",
+    "page": 29,
+    "expected_quote": "Par défaut, Slurm attribue les cœurs CPU selon un ordre linéaire séquentiel (0-31 pour le GPU 0, 32-63 pour le GPU 1, etc.). Notre inspection bas niveau via l'arborescence /sys/bus/pci a révélé le routage physique réel suivant : GPU 0 est rattaché au NUMA node 3 (Cœurs CPU 48 à 63). GPU 1 est rattaché au NUMA node 2 (Cœurs CPU 32 à 47)."
+  },
+  { 
+    "category": "unanswerable",
+    "question": "Quelle parametre doit ton utiliser pour le training de llama sur 12 GPU H200?",
+    "expected_answer": "Désolé, je ne peux pas répondre à cette question car elle n'est pas couverte par les documents fournis.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf"
+  },
+  {
+    "category": "unanswerable",
+    "question": "Quel est le meilleur modèle de langage pour la traduction automatique selon les benchmarks récents ?",
+    "expected_answer": "Désolé, je ne peux pas répondre à cette question car elle n'est pas couverte par les documents fournis.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf"
+  },
+  {"category": "unanswerable",
+    "question": "Quels sont les hyperparamètres optimaux pour entraîner un modèle de langage sur des données médicales spécifiques ?",
+    "expected_answer": "Désolé, je ne peux pas répondre à cette question car elle n'est pas couverte par les documents fournis.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf"
+  },
+  {
+    "category": "unanswerable",
+    "question": "Quelle est la valeur TTT qu l on obtient pour  pour 12 et 10 GPU H200?",
+    "expected_answer": "Désolé, je ne peux pas répondre à cette question car elle n'est pas couverte par les documents fournis.",
+    "source_doc": "DOCUMENTATION_LLAMA2_BENCHMARK_HELMA.pdf"
+  },
+  {
+    "category": "unanswerable",
+    "question": "quel collecteur utilise ton pour avoir la puissance totale actuelle consommée par le cluster?",
+    "expected_answer": "Désolé, je ne peux pas répondre à cette question car elle n'est pas couverte par les documents fournis.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf"
+  },
+  {
+    "category": "unanswerable",
+    "question": "Quel est le nom du collecteur pour recuperer le nomre de GFlops de chaque GPU?",
+    "expected_answer": "Désolé, je ne peux pas répondre à cette question car elle n'est pas couverte par les documents fournis.",
+    "source_doc": "DOCUMENTATION-CLUSTERCOCKPIT.pdf"
+  }
+]
+
