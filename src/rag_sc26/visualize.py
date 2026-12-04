@@ -16,6 +16,7 @@ from pathlib import Path
 import pymupdf
 
 from rag_sc26.config import ROOT_DIR, Settings
+from rag_sc26.ingest import detect_printed_page_offset
 from rag_sc26.models import Chunk, DocumentPage, GenerationTrace, RetrievedChunk
 
 REPORTS_DIR = ROOT_DIR / "reports"
@@ -57,6 +58,7 @@ def _render_pdf_pages_cached(pdfs_dir: Path, assets_dir: Path, dpi: int = 110) -
         out_dir.mkdir(parents=True, exist_ok=True)
 
         doc = pymupdf.open(pdf_path)
+        offset = detect_printed_page_offset(doc)
         pages_meta: list[dict] = []
         for idx, page in enumerate(doc, start=1):
             img_name = f"p{idx:03d}.png"
@@ -66,7 +68,7 @@ def _render_pdf_pages_cached(pdfs_dir: Path, assets_dir: Path, dpi: int = 110) -
                 pix.save(img_path)
             pages_meta.append(
                 {
-                    "page": idx,
+                    "page": idx + offset,
                     "img": f"pages/{stem}/{img_name}",
                 }
             )
@@ -97,7 +99,7 @@ def _run_step1_checks(
     expected_sources = set(pdf_catalog.keys())
     found_sources = {p.source for p in pages}
     empty_pages = [p for p in pages if not p.text.strip()]
-    bad_page_nums = [p for p in pages if p.page < 1]
+    bad_page_nums = [p for p in pages if p.page < 0]
 
     return [
         {
@@ -116,9 +118,9 @@ def _run_step1_checks(
             "detail": "Aucune page vide" if not empty_pages else f"{len(empty_pages)} page(s) vide(s) détectée(s)",
         },
         {
-            "label": "Numérotation des pages 1-indexée",
+            "label": "Numérotation des pages imprimées",
             "ok": len(bad_page_nums) == 0 and len(pages) > 0,
-            "detail": "OK (commence à 1)" if not bad_page_nums else f"{len(bad_page_nums)} page(s) avec numéro < 1",
+            "detail": "OK (pages >= 0, 0 réservée aux couvertures non numérotées)" if not bad_page_nums else f"{len(bad_page_nums)} page(s) avec numéro < 0",
         },
     ]
 
@@ -1833,6 +1835,14 @@ def visualize_step4(
         q_text = item["question"]
         exp_doc = item.get("source_doc")
         exp_page = item.get("page")
+        targets: set[tuple[str, int]] = set()
+        if exp_doc and exp_page is not None:
+            targets.add((exp_doc, exp_page))
+        if exp_doc and item.get("pages"):
+            targets.update((exp_doc, p) for p in item["pages"])
+        for ref in item.get("cross_doc_refs") or []:
+            targets.update((ref["source_doc"], p) for p in ref.get("pages", []))
+
         t0 = time.perf_counter()
         try:
             retrieved = retrieve_fn(q_text, settings, settings.top_k)
@@ -1845,7 +1855,7 @@ def visualize_step4(
         hit_rank = None
         res_payload = []
         for rank, rc in enumerate(retrieved, start=1):
-            is_exact = bool(exp_doc and exp_page is not None and rc.chunk.source == exp_doc and rc.chunk.page == exp_page)
+            is_exact = (rc.chunk.source, rc.chunk.page) in targets
             is_same_doc = bool(exp_doc and rc.chunk.source == exp_doc)
             if is_exact and hit_rank is None:
                 hit_rank = rank

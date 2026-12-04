@@ -48,13 +48,11 @@ def embed_texts(
         )
         embeddings.extend([e.values for e in result.embeddings])
     return embeddings
-    raise NotImplementedError("Étape 3a à implémenter dans src/rag_sc26/index.py")
 
 
 def index_chunks(chunks: list[Chunk], settings: Settings) -> int:
 
     """Indexe tous les chunks dans ChromaDB et retourne le nombre indexé."""
-    # TODO (Étape 3b) : calculer les embeddings puis faire collection.upsert(...)
     client = genai.Client()
     texts = [chunk.text for chunk in chunks]
     embeddings = embed_texts(client, texts, model=settings.embedding_model)
@@ -70,8 +68,13 @@ def index_chunks(chunks: list[Chunk], settings: Settings) -> int:
         metadatas=[{"source": chunk.source, "page": chunk.page, "chunk_index": chunk.chunk_index} for chunk in chunks]
     )
 
+    new_ids = {chunk.chunk_id for chunk in chunks}
+    existing_ids = set(collection.get(include=[])["ids"])
+    stale_ids = list(existing_ids - new_ids)
+    if stale_ids:
+        collection.delete(ids=stale_ids)
+
     return len(chunks)
-    raise NotImplementedError("Étape 3b à implémenter dans src/rag_sc26/index.py")
     
 
 if __name__ == "__main__":
