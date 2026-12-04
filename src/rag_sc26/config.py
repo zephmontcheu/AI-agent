@@ -17,9 +17,10 @@ class Settings(BaseModel):
 
     # Chemins
     pdfs_dir: Path = ROOT_DIR / "data" / "pdfs"
-    golden_dataset_path: Path = ROOT_DIR / "data" / "golden_dataset.json"
+    golden_dataset_path: Path = ROOT_DIR / "data" / "rag-evaluation-dataset.json"
     chroma_dir: Path = ROOT_DIR / "chroma_db"
     traces_dir: Path = ROOT_DIR / "traces"
+    reports_dir: Path = ROOT_DIR / "reports"
     collection_name: str = "sc26_v0"
 
     # Modèles Gemini (Google AI Studio)
@@ -27,6 +28,7 @@ class Settings(BaseModel):
     # - gemini-3.8-flash : rapide et économique pour la génération et l'itération
     embedding_model: str = "gemini-embedding-001"
     generation_model: str = "gemini-3.8-flash"
+    judge_model: str = "gemini-3.8-flash"
 
     # Chunking v0 (découpage fixe en caractères ~ 500-800 tokens, ~15% overlap)
     # Règle empirique : 1 token ≈ 4 caractères en anglais/français.
