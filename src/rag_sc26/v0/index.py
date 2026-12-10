@@ -79,8 +79,8 @@ def index_chunks(chunks: list[Chunk], settings: Settings) -> int:
 
 if __name__ == "__main__":
     from dotenv import load_dotenv
-    from rag_sc26.ingest import load_pdfs
-    from rag_sc26.chunking import chunk_pages
+    from rag_sc26.v0.ingest import load_pdfs
+    from rag_sc26.v0.chunking import chunk_pages
     from rag_sc26.visualize import visualize_step3
 
     load_dotenv()

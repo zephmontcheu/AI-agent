@@ -86,7 +86,7 @@ def generate_answer(
 if __name__ == "__main__":
     import sys
     from dotenv import load_dotenv
-    from rag_sc26.retrieve import retrieve
+    from rag_sc26.v0.retrieve import retrieve
     from rag_sc26.visualize import visualize_step5
 
     load_dotenv()

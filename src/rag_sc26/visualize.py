@@ -16,7 +16,7 @@ from pathlib import Path
 import pymupdf
 
 from rag_sc26.config import ROOT_DIR, Settings
-from rag_sc26.ingest import detect_printed_page_offset
+from rag_sc26.v0.ingest import detect_printed_page_offset
 from rag_sc26.models import Chunk, DocumentPage, GenerationTrace, RetrievedChunk
 
 REPORTS_DIR = ROOT_DIR / "reports"

@@ -22,7 +22,7 @@ from google.genai import types
 
 from rag_sc26.config import Settings
 from rag_sc26.eval_models import EvalSample, JudgeResult
-from rag_sc26.generate import format_context
+from rag_sc26.v0.generate import format_context
 from rag_sc26.models import GenerationTrace
 
 

@@ -25,8 +25,11 @@ from rag_sc26.eval_metrics import (
     compute_retrieval_metrics,
 )
 from rag_sc26.eval_models import EvalReport, EvalSample, QuestionEvalResult
-from rag_sc26.generate import generate_answer
-from rag_sc26.retrieve import retrieve
+from rag_sc26.v0.generate import generate_answer
+from rag_sc26.v5.generate import generate_answer_v5
+from rag_sc26.v0.retrieve import retrieve
+from rag_sc26.v3.retrieve import retrieve_hybrid
+from rag_sc26.v4.rerank import retrieve_and_rerank
 
 
 _T = TypeVar("_T")
@@ -201,11 +204,22 @@ def run_evaluation(
     if limit is not None:
         samples = samples[:limit]
 
+    if getattr(settings, "reranker_strategy", "none") != "none":
+        retriever = retrieve_and_rerank
+    elif getattr(settings, "retrieval_strategy", "dense") == "hybrid_rrf":
+        retriever = retrieve_hybrid
+    else:
+        retriever = retrieve
+    generator = (
+        generate_answer_v5
+        if getattr(settings, "generation_strategy", "baseline") == "strict_citations"
+        else generate_answer
+    )
     results: list[QuestionEvalResult] = []
     for idx, sample in enumerate(samples, start=1):
         print(f"[{idx}/{len(samples)}] ({sample.category}) {sample.question[:70]}...", flush=True)
-        chunks = _call_with_retry(retrieve, sample.question, settings, top_k=k)
-        trace = _call_with_retry(generate_answer, sample.question, chunks, settings)
+        chunks = _call_with_retry(retriever, sample.question, settings, top_k=k)
+        trace = _call_with_retry(generator, sample.question, chunks, settings)
 
         retrieval = (
             None

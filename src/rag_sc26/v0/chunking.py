@@ -49,7 +49,7 @@ def chunk_pages(
 
 
 if __name__ == "__main__":
-    from rag_sc26.ingest import load_pdfs
+    from rag_sc26.v0.ingest import load_pdfs
     from rag_sc26.visualize import visualize_step2
 
     visualize_step2(load_pdfs, chunk_pages)

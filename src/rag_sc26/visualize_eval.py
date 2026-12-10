@@ -336,7 +336,7 @@ def _run_step7_scenarios(
         try:
             from statistics import mean
             from rag_sc26.evaluate import load_dataset
-            from rag_sc26.retrieve import retrieve
+            from rag_sc26.v0.retrieve import retrieve
 
             samples = [s for s in load_dataset(settings.golden_dataset_path) if not s.is_unanswerable]
             if live_limit is not None:

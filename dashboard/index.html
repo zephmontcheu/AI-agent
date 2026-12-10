@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG SC26 — Dashboard d'apprentissage et de révision</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/schema.js"></script>
+  <script defer src="js/inventory.js"></script>
+  <script defer src="js/data/concepts_part1.js"></script>
+  <script defer src="js/data/concepts_part2.js"></script>
+  <script defer src="js/viz/viz_pipeline.js"></script>
+  <script defer src="js/viz/viz_eval_agent.js"></script>
+  <script defer src="js/quiz-engine.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#stage">Aller au contenu principal</a>
+
+  <header class="app-header">
+    <div class="header-brand">
+      <button id="sidebar-toggle" class="btn btn-secondary mobile-only" type="button" aria-expanded="false" aria-controls="sidebar-nav">
+        Menu
+      </button>
+      <div>
+        <h1 class="brand-title">RAG SC26 — Studio d'apprentissage</h1>
+        <p class="brand-subtitle">Prédire, visualiser, pratiquer et ancrer l'ensemble du dépôt SC26</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="control-group">
+        <label class="control-label" for="level-select">Niveau</label>
+        <select id="level-select" class="select-input" aria-label="Niveau de guidage de la session">
+          <option value="Novice" selected>Novice</option>
+          <option value="Intermédiaire">Intermédiaire</option>
+          <option value="Avancé">Avancé</option>
+        </select>
+      </div>
+
+      <div id="session-progress" class="progress-pill" aria-live="polite">
+        Session : 0/10 explorés
+      </div>
+
+      <button id="reset-session-btn" class="btn btn-secondary" type="button">
+        Réinitialiser la session
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <nav id="sidebar-nav" class="sidebar" aria-label="Navigation des concepts et vues">
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Vues transversales</div>
+        <ul id="global-nav-list" class="nav-list"></ul>
+      </div>
+      <div id="theme-nav-container" class="sidebar-themes"></div>
+    </nav>
+
+    <main id="stage" class="stage" tabindex="-1">
+      <section class="card">
+        <p class="muted">Initialisation du tableau de bord RAG SC26…</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

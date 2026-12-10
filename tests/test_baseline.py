@@ -9,9 +9,9 @@ import fitz
 import pytest
 
 from rag_sc26.models import Chunk, DocumentPage, RetrievedChunk
-from rag_sc26.ingest import load_pdfs
-from rag_sc26.chunking import chunk_pages
-from rag_sc26.generate import format_context
+from rag_sc26.v0.ingest import load_pdfs
+from rag_sc26.v0.chunking import chunk_pages
+from rag_sc26.v0.generate import format_context
 
 
 def test_load_pdfs_extracts_pages_and_skips_empty(tmp_path: Path) -> None:

@@ -25,7 +25,7 @@ from google import genai
 import chromadb
 
 from rag_sc26.config import Settings
-from rag_sc26.index import embed_texts
+from rag_sc26.v0.index import embed_texts
 from rag_sc26.models import Chunk, RetrievedChunk
 
 
